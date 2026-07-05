@@ -1,0 +1,1421 @@
+
+
+Birthday · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Divya! 🎉</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS
+     Change these variables to re-theme the entire page.
+     ========================================================================== */
+  :root {
+    /* Pastel gradient palette */
+    --bg-pink:      #ffd6e8;
+    --bg-lavender:  #c9b6f5;
+    --bg-sky:       #a9def9;
+    --bg-peach:     #ffe3c2;
+ 
+    /* Ink / text colors */
+    --ink:          #3d2b4a;
+    --ink-soft:     #6e5a80;
+    --ink-faint:    #9c8bab;
+ 
+    /* Accents */
+    --accent-coral: #ff8fa3;
+    --accent-coral-dark: #f4657f;
+    --accent-gold:  #ffc95c;
+    --accent-mint:  #74e0c4;
+    --accent-purple:#a78bfa;
+    --accent-blue:  #7fc8f8;
+ 
+    /* Glass card */
+    --glass-bg:     rgba(255, 255, 255, 0.6);
+    --glass-bg-soft:rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.85);
+ 
+    /* Cake */
+    --frosting:     #fff3f6;
+    --sponge:       #f3c98b;
+    --frosting-pink:#ffb8cf;
+ 
+    /* Shape + shadow */
+    --radius-lg:    28px;
+    --radius-md:    18px;
+    --radius-sm:    12px;
+    --shadow-soft:  0 20px 50px rgba(93, 58, 130, 0.22);
+    --shadow-pop:   0 10px 30px rgba(93, 58, 130, 0.18);
+ 
+    /* Type */
+    --font-display: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+  }
+ 
+  /* ==========================================================================
+     RESET
+     ========================================================================== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  html, body {
+    height: 100%;
+    font-family: var(--font-body);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+ 
+  button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    background: none;
+    color: inherit;
+  }
+ 
+  img { display: block; max-width: 100%; }
+ 
+  :focus-visible {
+    outline: 3px solid var(--accent-purple);
+    outline-offset: 3px;
+  }
+ 
+  /* ==========================================================================
+     ANIMATED BACKGROUND
+     ========================================================================== */
+  body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, var(--bg-pink), var(--bg-lavender), var(--bg-sky), var(--bg-peach));
+    background-size: 300% 300%;
+    animation: gradientShift 18s ease infinite;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+ 
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+ 
+  /* Floating glowing orbs behind everything */
+  .bg-orbs {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+ 
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(6px);
+    opacity: 0.55;
+    animation: floatOrb linear infinite;
+  }
+ 
+  .orb:nth-child(1) { width: 180px; height: 180px; left: 5%;  top: 10%; background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-coral)); animation-duration: 22s; }
+  .orb:nth-child(2) { width: 120px; height: 120px; left: 80%; top: 15%; background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-purple)); animation-duration: 26s; animation-delay: -4s; }
+  .orb:nth-child(3) { width: 90px;  height: 90px;  left: 15%; top: 70%; background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-mint)); animation-duration: 20s; animation-delay: -8s; }
+  .orb:nth-child(4) { width: 150px; height: 150px; left: 70%; top: 75%; background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-gold)); animation-duration: 24s; animation-delay: -12s; }
+  .orb:nth-child(5) { width: 70px;  height: 70px;  left: 45%; top: 5%;  background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-blue)); animation-duration: 18s; animation-delay: -6s; }
+  .orb:nth-child(6) { width: 110px; height: 110px; left: 40%; top: 85%; background: radial-gradient(circle at 30% 30%, #ffffffaa, var(--accent-coral)); animation-duration: 28s; animation-delay: -10s; }
+ 
+  @keyframes floatOrb {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(30px, -40px) scale(1.1); }
+    66%  { transform: translate(-25px, 25px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+ 
+  /* ==========================================================================
+     LAYOUT / GLASS CARD
+     ========================================================================== */
+  .app {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+ 
+  /* Progress dots showing where the guest is in the 4-step journey */
+  .progress-dots {
+    display: flex;
+    gap: 10px;
+  }
+ 
+  .progress-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid rgba(255,255,255,0.9);
+    transition: all 0.4s ease;
+  }
+ 
+  .progress-dots .dot.active {
+    background: var(--accent-coral);
+    border-color: var(--accent-coral);
+    transform: scale(1.3);
+  }
+ 
+  .stage-card {
+    position: relative;
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 40px 32px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+ 
+  /* Each step is absolutely irrelevant unless active — swapped via JS */
+  .step {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+ 
+  .step.active {
+    display: flex;
+    animation: fadeInUp 0.7s ease both;
+  }
+ 
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @keyframes fadeScaleOut {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(0.9); }
+  }
+ 
+  .leaving {
+    animation: fadeScaleOut 0.5s ease both;
+  }
+ 
+  /* ==========================================================================
+     TYPOGRAPHY
+     ========================================================================== */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    line-height: 1.25;
+  }
+ 
+  h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -0.5px; }
+  h2 { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 700; }
+  p  { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; max-width: 480px; }
+ 
+  .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-coral-dark);
+    font-weight: 700;
+  }
+ 
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: var(--shadow-pop);
+  }
+ 
+  .btn:hover { transform: translateY(-3px) scale(1.03); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+ 
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-coral), var(--accent-purple));
+    color: #fff;
+  }
+ 
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-coral));
+    color: #fff;
+  }
+ 
+  .btn-ghost {
+    background: rgba(255,255,255,0.7);
+    color: var(--ink);
+    border: 1px solid rgba(255,255,255,0.9);
+  }
+ 
+  .btn-back {
+    background: none;
+    box-shadow: none;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 10px;
+  }
+  .btn-back:hover { color: var(--ink-soft); transform: none; }
+ 
+  /* Ripple effect on click */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    transform: scale(0);
+    animation: rippleAnim 0.6s ease-out forwards;
+    pointer-events: none;
+  }
+ 
+  @keyframes rippleAnim {
+    to { transform: scale(3); opacity: 0; }
+  }
+ 
+  /* ==========================================================================
+     STEP 1 — WELCOME
+     ========================================================================== */
+  .profile-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-coral), var(--accent-gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.7), var(--shadow-pop);
+    animation: gentleBounce 3.5s ease-in-out infinite;
+  }
+  /* To use a real photo instead of the emoji, replace the emoji span below
+     with: <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"> */
+ 
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+ 
+  /* ==========================================================================
+     STEP 2 — PHOTO GALLERY
+     ========================================================================== */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: 100%;
+  }
+ 
+  .photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+  }
+ 
+  .photo-placeholder {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    /* Replace this background with: background-image: url('your-photo.jpg'); background-size: cover; */
+  }
+  /* Each placeholder gets its own pastel gradient for variety */
+  .photo-card:nth-child(1) .photo-placeholder { background: linear-gradient(135deg, var(--accent-coral), var(--accent-gold)); }
+  .photo-card:nth-child(2) .photo-placeholder { background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); }
+  .photo-card:nth-child(3) .photo-placeholder { background: linear-gradient(135deg, var(--accent-mint), var(--accent-blue)); }
+ 
+  .photo-card:hover .photo-placeholder {
+    transform: scale(1.08) rotate(-1deg);
+    box-shadow: 0 16px 34px rgba(93,58,130,0.3);
+  }
+ 
+  /* "Tap to view" affordance that appears on hover/focus, hinting the gallery opens */
+  .photo-expand-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(61, 43, 74, 0.35);
+    opacity: 0;
+    font-size: 1.4rem;
+    transition: opacity 0.3s ease;
+  }
+  .photo-card:hover .photo-expand-hint,
+  .photo-card:focus-within .photo-expand-hint {
+    opacity: 1;
+  }
+ 
+  .photo-caption {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+ 
+  /* ==========================================================================
+     STEP 3 — CAKE SCENE
+     ========================================================================== */
+  .cake-scene {
+    position: relative;
+    width: 280px;
+    height: 240px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+ 
+  .plate {
+    position: absolute;
+    bottom: 6px;
+    width: 220px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #ffffff 0%, #e7defc 70%, #d7c9f5 100%);
+    box-shadow: 0 8px 18px rgba(93,58,130,0.25);
+  }
+ 
+  .cake {
+    position: relative;
+    display: flex;
+    z-index: 2;
+    bottom: 14px;
+  }
+ 
+  .cake-half {
+    width: 100px;
+    height: 120px;
+    position: relative;
+    background: linear-gradient(180deg, var(--frosting) 0%, var(--frosting) 22%, var(--sponge) 22%, var(--sponge) 62%, var(--frosting-pink) 62%, var(--frosting-pink) 100%);
+    box-shadow: inset 0 -6px 10px rgba(0,0,0,0.06);
+    transition: transform 1s cubic-bezier(.5,-0.2,.5,1.3), opacity 0.4s ease;
+  }
+ 
+  .half-left  { border-radius: var(--radius-md) 0 4px var(--radius-md); }
+  .half-right { border-radius: 0 var(--radius-md) var(--radius-md) 4px; box-shadow: inset 6px 0 10px rgba(0,0,0,0.05); }
+ 
+  /* Drip icing along the top edge of the cake */
+  .drip { position: absolute; top: 14px; width: 16px; height: 16px; border-radius: 0 0 50% 50%; background: var(--frosting); }
+  .half-left .drip:nth-child(1)  { left: 8px; }
+  .half-left .drip:nth-child(2)  { left: 34px; height: 22px; }
+  .half-left .drip:nth-child(3)  { left: 62px; height: 12px; }
+  .half-right .drip:nth-child(1) { left: 6px; height: 12px; }
+  .half-right .drip:nth-child(2) { left: 34px; height: 22px; }
+  .half-right .drip:nth-child(3) { left: 62px; }
+ 
+  .cake.cut .half-left  { transform: translateX(-38px) rotate(-3deg); }
+  .cake.cut .half-right { transform: translateX(38px) rotate(3deg); }
+ 
+  /* Candles sit on top, centered across both halves */
+  .candles {
+    position: absolute;
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 3;
+  }
+ 
+  .candle { position: relative; width: 8px; height: 42px; }
+  .candle-stick {
+    width: 8px;
+    height: 42px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(180deg, var(--accent-coral) 0 6px, var(--accent-gold) 6px 12px);
+    transition: opacity 0.5s ease;
+  }
+  .flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 16px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, #fff7c2 0%, var(--accent-gold) 45%, var(--accent-coral) 100%);
+    box-shadow: 0 0 12px 4px rgba(255, 201, 92, 0.7);
+    animation: flicker 1.1s ease-in-out infinite;
+    transform-origin: bottom center;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+ 
+  @keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    50%      { transform: translateX(-50%) scale(1.12) rotate(3deg); }
+  }
+ 
+  .candle.blown .flame { opacity: 0; transform: translateX(-50%) scale(0.2) translateY(6px); }
+  .candle.blown .candle-stick { opacity: 0.75; }
+ 
+  /* Smoke puff rising after a candle is blown out */
+  .smoke {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(180,180,190,0.55);
+    filter: blur(2px);
+    pointer-events: none;
+    animation: smokeRise 1.6s ease-out forwards;
+    z-index: 40;
+  }
+ 
+  @keyframes smokeRise {
+    0%   { opacity: 0.7; transform: translate(0,0) scale(1); }
+    100% { opacity: 0;   transform: translate(var(--sx, 10px), -60px) scale(2.2); }
+  }
+ 
+  /* Knife that slides across before the cut */
+  .knife {
+    position: absolute;
+    top: 28px;
+    left: -60px;
+    width: 46px;
+    height: 14px;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .knife .blade { width: 32px; height: 8px; background: linear-gradient(180deg,#e8eefc,#b9c6e0); border-radius: 2px 8px 8px 2px; float: left; margin-top: 3px; }
+  .knife .handle { width: 14px; height: 14px; background: var(--accent-coral-dark); border-radius: 4px; float: left; }
+  .knife.slicing {
+    opacity: 1;
+    animation: knifeSlide 0.9s ease-in-out forwards;
+  }
+  @keyframes knifeSlide {
+    0%   { left: -60px; }
+    55%  { left: 120px; }
+    100% { left: 260px; opacity: 0; }
+  }
+ 
+  .cake-message {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    min-height: 1.6em;
+    color: var(--accent-coral-dark);
+  }
+ 
+  .cake-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+ 
+  /* ==========================================================================
+     STEP 4 — GIFT QUESTION + RUNAWAY NO BUTTON
+     ========================================================================== */
+  .question-zone {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+ 
+  .answer-row {
+    position: relative;
+    width: 100%;
+    height: 130px;
+  }
+ 
+  .btn-yes {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    transform: translateX(calc(-50% - 60px));
+  }
+ 
+  .btn-no {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    transform: translateX(calc(-50% + 60px));
+    transition: left 0.35s ease, top 0.35s ease;
+  }
+ 
+  /* ==========================================================================
+     SUCCESS SCREEN
+     ========================================================================== */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    width: 100%;
+  }
+  .success-screen.active { display: flex; animation: fadeInUp 0.8s ease both; }
+ 
+  .big-emoji {
+    font-size: 4rem;
+    animation: heartPulse 1.8s ease-in-out infinite;
+  }
+ 
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+ 
+  .gift-boxes {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+ 
+  .gift-box {
+    position: relative;
+    width: 100px;
+    perspective: 400px;
+    cursor: pointer;
+  }
+ 
+  .gift-base {
+    width: 100px;
+    height: 74px;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-coral));
+    position: relative;
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .gift-box:nth-child(2) .gift-base { background: linear-gradient(135deg, var(--accent-mint), var(--accent-blue)); }
+  .gift-box:nth-child(3) .gift-base { background: linear-gradient(135deg, var(--accent-gold), var(--accent-coral-dark)); }
+ 
+  .gift-lid {
+    position: absolute;
+    top: -16px;
+    left: -4px;
+    width: 108px;
+    height: 22px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--accent-coral-dark), var(--accent-purple));
+    box-shadow: var(--shadow-pop);
+    transform-origin: center bottom;
+    transition: transform 0.6s cubic-bezier(.4,1.6,.6,1), opacity 0.4s ease;
+    z-index: 3;
+  }
+  .gift-box:nth-child(2) .gift-lid { background: linear-gradient(135deg, var(--accent-blue), var(--accent-mint)); }
+  .gift-box:nth-child(3) .gift-lid { background: linear-gradient(135deg, var(--accent-coral-dark), var(--accent-gold)); }
+ 
+  .ribbon-v {
+    position: absolute;
+    top: -16px;
+    left: 44px;
+    width: 12px;
+    height: 90px;
+    background: rgba(255,255,255,0.85);
+    z-index: 4;
+  }
+  .bow {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.1rem;
+    z-index: 5;
+  }
+ 
+  .gift-reveal {
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+    transition: all 0.5s cubic-bezier(.4,1.6,.6,1);
+    min-height: 1.4em;
+  }
+ 
+  .gift-box.opened .gift-lid { transform: translateY(-30px) rotate(-25deg); opacity: 0.9; }
+  .gift-box.opened .gift-reveal { opacity: 1; transform: translateY(0) scale(1); }
+  .gift-box.opened { cursor: default; }
+  .gift-box:not(.opened):hover .gift-lid { transform: translateY(-4px) rotate(-4deg); }
+ 
+  .final-surprise {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .final-surprise.active { display: flex; animation: fadeInUp 0.8s ease both; }
+ 
+  /* ==========================================================================
+     PHOTO LIGHTBOX / GALLERY MODAL
+     Opens when a gallery thumbnail is clicked; lets the guest browse
+     through all photos with next/prev controls and dot indicators.
+     ========================================================================== */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 24, 55, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 14px;
+  }
+  .lightbox-overlay.active {
+    display: flex;
+    animation: fadeInUp 0.35s ease both;
+  }
+ 
+  .lightbox-content {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 340px;
+    width: 100%;
+  }
+ 
+  .lightbox-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    color: #fff;
+    /* Replace this background with: background-image: url('your-photo.jpg'); background-size: cover; */
+  }
+ 
+  .lightbox-caption {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-align: center;
+  }
+ 
+  .lightbox-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .lightbox-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(93,58,130,0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .lightbox-dot.active {
+    background: var(--accent-coral);
+    transform: scale(1.3);
+  }
+ 
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--shadow-pop);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+ 
+  .lightbox-nav {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-pop);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .lightbox-nav:hover { background: #fff; transform: scale(1.08); }
+ 
+  @media (max-width: 480px) {
+    .lightbox-overlay { gap: 8px; }
+    .lightbox-nav { width: 36px; height: 36px; font-size: 1.2rem; }
+    .lightbox-content { padding: 20px; max-width: 280px; }
+  }
+ 
+  /* ==========================================================================
+     OVERLAY ANIMATIONS (confetti / balloons / hearts / sparkles / fireworks)
+     ========================================================================== */
+  .overlay-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+  }
+ 
+  .confetti-piece {
+    position: fixed;
+    top: -20px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(var(--rot, 360deg)); opacity: 0.9; }
+  }
+ 
+  .balloon {
+    position: fixed;
+    bottom: -80px;
+    width: 34px;
+    height: 42px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: balloonFloat linear forwards;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 26px;
+    background: rgba(120,100,140,0.6);
+  }
+  @keyframes balloonFloat {
+    to { transform: translateY(-115vh) translateX(var(--sway, 20px)); opacity: 0.95; }
+  }
+ 
+  .float-heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 1.4rem;
+    animation: heartFloat linear forwards;
+  }
+  @keyframes heartFloat {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(var(--sway, 0px)); opacity: 0; }
+  }
+ 
+  .sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: sparkleTwinkle 1.4s ease-in-out forwards;
+  }
+  @keyframes sparkleTwinkle {
+    0%   { opacity: 0; transform: scale(0) rotate(0deg); }
+    50%  { opacity: 1; transform: scale(1) rotate(90deg); }
+    100% { opacity: 0; transform: scale(0.3) rotate(180deg); }
+  }
+ 
+  .firework-particle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: fireworkBurst 1.1s ease-out forwards;
+  }
+  @keyframes fireworkBurst {
+    0%   { transform: translate(0,0) scale(1);   opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+  }
+ 
+  /* ==========================================================================
+     RESPONSIVE
+     ========================================================================== */
+  @media (max-width: 520px) {
+    .stage-card { padding: 30px 18px; min-height: 440px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .cake-scene { width: 230px; }
+    .cake-half { width: 82px; height: 100px; }
+    .candles { gap: 12px; }
+    .gift-boxes { gap: 14px; }
+    .gift-box { width: 84px; }
+    .gift-base { width: 84px; height: 62px; }
+    .gift-lid { width: 92px; left: -4px; }
+  }
+ 
+  @media (max-width: 380px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .btn { padding: 12px 22px; font-size: 0.92rem; }
+  }
+ 
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+ 
+  <!-- Ambient floating background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+  </div>
+ 
+  <!-- Overlay layers for confetti / balloons / hearts / sparkles / fireworks -->
+  <div class="overlay-layer" id="overlayLayer" aria-hidden="true"></div>
+ 
+  <!-- Photo gallery lightbox: opens when a gallery thumbnail is clicked -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous photo">‹</button>
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close gallery">✕</button>
+      <div class="lightbox-image" id="lightboxImage"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-dots" id="lightboxDots"></div>
+    </div>
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next photo">›</button>
+  </div>
+ 
+  <main class="app">
+ 
+    <div class="progress-dots" id="progressDots" aria-hidden="true">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+      <span class="dot" data-step="4"></span>
+    </div>
+ 
+    <section class="stage-card" id="stageCard">
+ 
+      <!-- ============================ STEP 1 — WELCOME ============================ -->
+      <div class="step active" data-step="1" id="step1">
+        <div class="profile-ring" aria-hidden="true">🎂</div>
+        <h1>Happy Birthday, Divya! 🥳</h1>
+        <p>
+          Divya, thank you for sb kuchh  — aur pata hai tere karan hi mera din ekdum mstt jata tu baat nai krti na aisa lgta kuch toh missing haii tu reheti toh bsss Spandan k pass sb haiii . I hope this year brings you endless
+          laughter, exciting adventures, well-deserved success, good health, and all the little
+          moments of joy you deserve. Here's to celebrating you today!
+
+        </p>
+        <button class="btn btn-primary" onclick="goToStep(2)">Next →</button>
+      </div>
+ 
+      <!-- ============================ STEP 2 — GALLERY ============================ -->
+      <div class="step" data-step="2" id="step2">
+        <span class="eyebrow">A few of our favorites</span>
+        <h2>Memories Worth Celebrating 📸</h2>
+        <div class="gallery-grid">
+          <!-- Photos live in the same folder as this HTML file. -->
+          <div class="photo-card" tabindex="0" onclick="openLightbox(0)" onkeydown="if(event.key==='Enter') openLightbox(0)">
+            <div class="photo-placeholder" style="background-image:url('img1.jpeg'); background-size:cover; background-position:center;"><span class="photo-expand-hint">🔍</span></div>
+            <div class="photo-caption">That unforgettable day</div>
+          </div>
+          <div class="photo-card" tabindex="0" onclick="openLightbox(1)" onkeydown="if(event.key==='Enter') openLightbox(1)">
+            <div class="photo-placeholder" style="background-image:url('img2.jpeg'); background-size:cover; background-position:center;"><span class="photo-expand-hint">🔍</span></div>
+            <div class="photo-caption">Best trip ever</div>
+          </div>
+          <div class="photo-card" tabindex="0" onclick="openLightbox(2)" onkeydown="if(event.key==='Enter') openLightbox(2)">
+            <div class="photo-placeholder" style="background-image:url('img3.jpeg'); background-size:cover; background-position:center;"><span class="photo-expand-hint">🔍</span></div>
+            <div class="photo-caption">Making memories</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <button class="btn btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="goToStep(3)">Next →</button>
+        </div>
+      </div>
+ 
+      <!-- ============================ STEP 3 — CAKE ============================ -->
+      <div class="step" data-step="3" id="step3">
+        <h2>Chal kaat cakee!! 🎂</h2>
+        <div class="cake-scene">
+          <div class="plate"></div>
+          <div class="knife" id="knife"><div class="handle"></div><div class="blade"></div></div>
+          <div class="cake" id="cake">
+            <div class="candles" id="candles">
+              <div class="candle"><div class="flame"></div><div class="candle-stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="candle-stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="candle-stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="candle-stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="candle-stick"></div></div>
+            </div>
+            <div class="cake-half half-left"><span class="drip"></span><span class="drip"></span><span class="drip"></span></div>
+            <div class="cake-half half-right"><span class="drip"></span><span class="drip"></span><span class="drip"></span></div>
+          </div>
+        </div>
+        <div class="cake-message" id="cakeMessage"></div>
+        <div class="cake-actions">
+          <button class="btn btn-secondary" id="blowBtn" onclick="blowCandles()">Blow the Candles 🕯️</button>
+          <button class="btn btn-secondary" id="cutBtn" onclick="cutCake()" style="display:none;">Cut the Cake 🍰</button>
+          <button class="btn btn-primary" id="cakeNextBtn" onclick="goToStep(4)" style="display:none;">Next →</button>
+        </div>
+      </div>
+ 
+      <!-- ============================ STEP 4 — GIFT QUESTION ============================ -->
+      <div class="step" data-step="4" id="step4">
+        <h2>One Last Thing... 🎁</h2>
+        <div class="question-zone" id="questionZone">
+          <p>Are you ready to claim your birthday surprise?</p>
+          <div class="answer-row" id="answerRow">
+            <button class="btn btn-primary btn-yes" id="yesBtn" onclick="claimYes()">✅ Yes, absolutely!</button>
+            <button class="btn btn-ghost btn-no" id="noBtn">❌ No</button>
+          </div>
+        </div>
+      </div>
+ 
+    </section>
+ 
+    <!-- ============================ SUCCESS SCREEN ============================ -->
+    <section class="stage-card success-screen" id="successScreen">
+      <div class="big-emoji" aria-hidden="true">🎁</div>
+      <h2>Woohoo! Let's Celebrate! 🍾</h2>
+      
+ 
+      <div>
+        <span class="eyebrow">🎁 Choose Your Gifts</span>
+      </div>
+      <div class="gift-boxes" id="giftBoxes">
+        <div class="gift-box" data-gift="0" onclick="openGift(0, this)">
+          <div class="gift-lid"><span class="bow">🎀</span><span class="ribbon-v"></span></div>
+          <div class="gift-base"></div>
+          <div class="gift-reveal">bahar ghyumne jana</div>
+        </div>
+        <div class="gift-box" data-gift="1" onclick="openGift(1, this)">
+          <div class="gift-lid"><span class="bow">🎀</span><span class="ribbon-v"></span></div>
+          <div class="gift-base"></div>
+          <div class="gift-reveal">🍕 Dinner Together</div>
+        </div>
+        <div class="gift-box" data-gift="2" onclick="openGift(2, this)">
+          <div class="gift-lid"><span class="bow">🎀</span><span class="ribbon-v"></span></div>
+          <div class="gift-base"></div>
+          <div class="gift-reveal">Makeouttt!!..</div>
+        </div>
+      </div>
+ 
+      <div class="final-surprise" id="finalSurprise">
+        <div class="big-emoji" aria-hidden="true">🤗</div>
+        <h2>❤️ Thank You For Being Such An Amazing GirlFriend ❤️</h2>
+        <h2>Happy Birthday Once Again! 🎉🎂🥳</h2>
+      </div>
+    </section>
+ 
+  </main>
+ 
+<script>
+  /* ============================================================================
+     STATE
+     ============================================================================ */
+  const overlay = document.getElementById('overlayLayer');
+  let currentStep = 1;
+  let giftsOpened = 0;
+ 
+  /* ============================================================================
+     STEP NAVIGATION
+     ============================================================================ */
+  function goToStep(stepNumber) {
+    const steps = document.querySelectorAll('.step');
+    const outgoing = document.querySelector('.step.active');
+ 
+    if (outgoing) {
+      outgoing.classList.add('leaving');
+      setTimeout(() => {
+        outgoing.classList.remove('active', 'leaving');
+        showStep(stepNumber);
+      }, 300);
+    } else {
+      showStep(stepNumber);
+    }
+  }
+ 
+  function showStep(stepNumber) {
+    document.querySelectorAll('.step').forEach(el => {
+      el.classList.toggle('active', el.dataset.step === String(stepNumber));
+    });
+    document.querySelectorAll('.progress-dots .dot').forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.step === String(stepNumber));
+    });
+    currentStep = stepNumber;
+  }
+ 
+  /* ============================================================================
+     BUTTON RIPPLE EFFECT (delegated to every .btn)
+     ============================================================================ */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+  });
+ 
+  /* ============================================================================
+     REUSABLE OVERLAY EFFECTS
+     ============================================================================ */
+  const PALETTE = ['#ff8fa3', '#ffc95c', '#a78bfa', '#74e0c4', '#7fc8f8', '#f4657f'];
+ 
+  function spawnConfetti(count = 70, originX = null) {
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const size = 6 + Math.random() * 6;
+      const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      const left = originX !== null
+        ? originX + (Math.random() * 160 - 80)
+        : Math.random() * window.innerWidth;
+      const duration = 2.2 + Math.random() * 1.8;
+      const delay = Math.random() * 0.4;
+      piece.style.left = left + 'px';
+      piece.style.width = size + 'px';
+      piece.style.height = size * (Math.random() > 0.5 ? 1 : 2.4) + 'px';
+      piece.style.background = color;
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      piece.style.animationDuration = duration + 's';
+      piece.style.animationDelay = delay + 's';
+      overlay.appendChild(piece);
+      setTimeout(() => piece.remove(), (duration + delay) * 1000 + 100);
+    }
+  }
+ 
+  function spawnBalloons(count = 6) {
+    const colors = ['#ff8fa3', '#a78bfa', '#74e0c4', '#ffc95c', '#7fc8f8'];
+    for (let i = 0; i < count; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      const left = Math.random() * window.innerWidth;
+      const duration = 5 + Math.random() * 3;
+      const delay = Math.random() * 1.5;
+      balloon.style.left = left + 'px';
+      balloon.style.background = `radial-gradient(circle at 30% 30%, #ffffffbb, ${colors[i % colors.length]})`;
+      balloon.style.setProperty('--sway', (Math.random() * 60 - 30) + 'px');
+      balloon.style.animationDuration = duration + 's';
+      balloon.style.animationDelay = delay + 's';
+      overlay.appendChild(balloon);
+      setTimeout(() => balloon.remove(), (duration + delay) * 1000 + 200);
+    }
+  }
+ 
+  function spawnHearts(count = 10) {
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'float-heart';
+      heart.textContent = '❤';
+      heart.style.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      const duration = 3.5 + Math.random() * 2;
+      const delay = Math.random() * 1.2;
+      heart.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = delay + 's';
+      overlay.appendChild(heart);
+      setTimeout(() => heart.remove(), (duration + delay) * 1000 + 200);
+    }
+  }
+ 
+  function spawnSparkles(count = 16, originX = null, originY = null) {
+    for (let i = 0; i < count; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      const x = originX !== null ? originX + (Math.random() * 120 - 60) : Math.random() * window.innerWidth;
+      const y = originY !== null ? originY + (Math.random() * 120 - 60) : Math.random() * window.innerHeight;
+      sparkle.style.left = x + 'px';
+      sparkle.style.top = y + 'px';
+      sparkle.style.background = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+      overlay.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1600);
+    }
+  }
+ 
+  function spawnFireworks(bursts = 4) {
+    for (let b = 0; b < bursts; b++) {
+      setTimeout(() => {
+        const originX = 80 + Math.random() * (window.innerWidth - 160);
+        const originY = 80 + Math.random() * (window.innerHeight * 0.5);
+        const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+        for (let i = 0; i < 24; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'firework-particle';
+          const angle = (Math.PI * 2 * i) / 24;
+          const distance = 50 + Math.random() * 50;
+          particle.style.left = originX + 'px';
+          particle.style.top = originY + 'px';
+          particle.style.background = color;
+          particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+          particle.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+          overlay.appendChild(particle);
+          setTimeout(() => particle.remove(), 1200);
+        }
+      }, b * 350);
+    }
+  }
+ 
+  function spawnSmokeAt(x, y, count = 5) {
+    for (let i = 0; i < count; i++) {
+      const puff = document.createElement('div');
+      puff.className = 'smoke';
+      puff.style.left = (x + Math.random() * 10 - 5) + 'px';
+      puff.style.top = y + 'px';
+      puff.style.setProperty('--sx', (Math.random() * 24 - 12) + 'px');
+      puff.style.animationDelay = (i * 0.08) + 's';
+      overlay.appendChild(puff);
+      setTimeout(() => puff.remove(), 1800);
+    }
+  }
+ 
+  /* ============================================================================
+     PHOTO GALLERY LIGHTBOX
+     The full gallery holds 4 photos: the 3 visible thumbnails plus one bonus
+     photo you can reach with the next arrow. All photos live in the same
+     folder as this HTML file — just keep the filenames matching below.
+     ============================================================================ */
+  const galleryPhotos = [
+    { image: 'img1.jpeg', caption: 'That unforgettable day' },
+    { image: 'img2.jpeg', caption: 'Best trip ever' },
+    { image: 'img3.jpeg', caption: 'Making memories' },
+    { image: 'img4.jpeg', caption: 'One more for the road' }
+  ];
+  let lightboxIndex = 0;
+  const lightboxOverlay = document.getElementById('lightboxOverlay');
+ 
+  function openLightbox(index) {
+    lightboxIndex = index;
+    renderLightbox();
+    lightboxOverlay.classList.add('active');
+  }
+ 
+  function closeLightbox() {
+    lightboxOverlay.classList.remove('active');
+  }
+ 
+  function navigateLightbox(direction) {
+    lightboxIndex = (lightboxIndex + direction + galleryPhotos.length) % galleryPhotos.length;
+    renderLightbox();
+  }
+ 
+  function renderLightbox() {
+    const photo = galleryPhotos[lightboxIndex];
+    const imageEl = document.getElementById('lightboxImage');
+    imageEl.style.backgroundImage = `url('${photo.image}')`;
+    imageEl.style.backgroundSize = 'cover';
+    imageEl.style.backgroundPosition = 'center';
+    document.getElementById('lightboxCaption').textContent = photo.caption;
+ 
+    const dotsContainer = document.getElementById('lightboxDots');
+    dotsContainer.innerHTML = '';
+    galleryPhotos.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'lightbox-dot' + (i === lightboxIndex ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.onclick = () => { lightboxIndex = i; renderLightbox(); };
+      dotsContainer.appendChild(dot);
+    });
+  }
+ 
+  // Close on Escape, navigate with arrow keys
+  document.addEventListener('keydown', (e) => {
+    if (!lightboxOverlay.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+ 
+  // Close when clicking the dark backdrop (outside the content card)
+  lightboxOverlay.addEventListener('click', (e) => {
+    if (e.target === lightboxOverlay) closeLightbox();
+  });
+ 
+  /* ============================================================================
+     STEP 3 — CANDLE BLOWING
+     ============================================================================ */
+  function blowCandles() {
+    const candles = document.querySelectorAll('#candles .candle');
+    const cakeMessage = document.getElementById('cakeMessage');
+    const blowBtn = document.getElementById('blowBtn');
+ 
+    candles.forEach((candle, i) => {
+      setTimeout(() => {
+        candle.classList.add('blown');
+        const rect = candle.querySelector('.flame').getBoundingClientRect();
+        spawnSmokeAt(rect.left, rect.top);
+      }, i * 120);
+    });
+ 
+    setTimeout(() => {
+      spawnConfetti(60, window.innerWidth / 2);
+      spawnSparkles(14);
+      cakeMessage.textContent = '🎉 Yay! Make a Wish! 🎉';
+      blowBtn.style.display = 'none';
+      document.getElementById('cutBtn').style.display = 'inline-block';
+    }, candles.length * 120 + 300);
+  }
+ 
+  /* ============================================================================
+     STEP 3 — CAKE CUTTING
+     ============================================================================ */
+  function cutCake() {
+    const knife = document.getElementById('knife');
+    const cake = document.getElementById('cake');
+    const cakeMessage = document.getElementById('cakeMessage');
+    const cutBtn = document.getElementById('cutBtn');
+ 
+    knife.classList.add('slicing');
+ 
+    setTimeout(() => {
+      cake.classList.add('cut');
+      spawnConfetti(50, window.innerWidth / 2);
+      spawnSparkles(12);
+      cakeMessage.textContent = 'Happy Birthday! Time for Cake! 🍰❤️';
+      cutBtn.style.display = 'none';
+      document.getElementById('cakeNextBtn').style.display = 'inline-block';
+    }, 650);
+  }
+ 
+  /* ============================================================================
+     STEP 4 — THE RUNAWAY "NO" BUTTON
+     Teleports whenever the guest hovers, clicks, taps, or gets close.
+     ============================================================================ */
+  const noBtn = document.getElementById('noBtn');
+  const answerRow = document.getElementById('answerRow');
+  let noTeleportLocked = false;
+ 
+  function teleportNoButton() {
+    if (noTeleportLocked) return;
+    noTeleportLocked = true;
+ 
+    const rowRect = answerRow.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = Math.max(rowRect.width - btnRect.width, 20);
+    const maxY = Math.max(rowRect.height - btnRect.height, 20);
+ 
+    const newX = Math.random() * maxX;
+    const newY = Math.random() * maxY;
+ 
+    noBtn.style.transform = 'none';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+ 
+    setTimeout(() => { noTeleportLocked = false; }, 380);
+  }
+ 
+  // Move away on hover, click, and touch
+  noBtn.addEventListener('mouseenter', teleportNoButton);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); teleportNoButton(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); teleportNoButton(); }, { passive: false });
+ 
+  // Move away when the cursor merely gets close (proximity detection)
+  answerRow.addEventListener('mousemove', (e) => {
+    const btnRect = noBtn.getBoundingClientRect();
+    const btnCenterX = btnRect.left + btnRect.width / 2;
+    const btnCenterY = btnRect.top + btnRect.height / 2;
+    const distance = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
+    if (distance < 70) teleportNoButton();
+  });
+ 
+  /* ============================================================================
+     STEP 4 — CLAIMING THE SURPRISE
+     ============================================================================ */
+  function claimYes() {
+    const step4 = document.getElementById('step4');
+    const stageCard = document.getElementById('stageCard');
+    const successScreen = document.getElementById('successScreen');
+ 
+    step4.classList.add('leaving');
+    document.getElementById('progressDots').style.display = 'none';
+ 
+    setTimeout(() => {
+      stageCard.style.display = 'none';
+      successScreen.classList.add('active');
+      spawnConfetti(90);
+      spawnBalloons(8);
+      spawnHearts(10);
+      spawnSparkles(20);
+    }, 450);
+  }
+ 
+  /* ============================================================================
+     SUCCESS SCREEN — GIFT BOXES
+     ============================================================================ */
+  function openGift(index, boxEl) {
+    if (boxEl.classList.contains('opened')) return;
+    boxEl.classList.add('opened');
+    giftsOpened++;
+ 
+    const rect = boxEl.getBoundingClientRect();
+    spawnConfetti(24, rect.left + rect.width / 2);
+    spawnSparkles(10, rect.left + rect.width / 2, rect.top);
+ 
+    if (giftsOpened === 3) {
+      setTimeout(revealFinalSurprise, 700);
+    }
+  }
+ 
+  function revealFinalSurprise() {
+    document.getElementById('finalSurprise').classList.add('active');
+    spawnConfetti(100);
+    spawnBalloons(10);
+    spawnHearts(16);
+    spawnFireworks(5);
+    // A gentle repeating shower of hearts/confetti for a few seconds
+    let waves = 0;
+    const waveInterval = setInterval(() => {
+      spawnConfetti(30);
+      spawnHearts(6);
+      waves++;
+      if (waves >= 3) clearInterval(waveInterval);
+    }, 900);
+  }
+</script>
+</body>
+</html>
+ 
